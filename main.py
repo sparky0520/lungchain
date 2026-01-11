@@ -4,7 +4,7 @@ from typing import List
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.output_parsers import PydanticOutputParser
-from langchain_core.runnables import RunnablePassthrough  # Added for input binding
+from langchain_core.runnables import RunnablePassthrough
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -65,11 +65,24 @@ def build_chain():
 if __name__ == "__main__":
     chain = build_chain()
 
+    # text = """
+    # I worked at Infosys as a backend engineer.
+    # Built REST APIs using Python and FastAPI.
+    # Used Docker and PostgreSQL.
+    # """
     text = """
-    I worked at Infosys as a backend engineer.
-    Built REST APIs using Python and FastAPI.
-    Used Docker and PostgreSQL.
-    """
+Lorem ipsum dolor sit amet, backend engineer @Infosys (mid-level), 
+Python/FastAPI APIs + Docker orchestration + PostgreSQL (not SQL!), 
+currently freelancing senior roles, skills: REST, CI/CD pipelines, 
+Kubernetes (k8s), Redis caching, GraphQL mutations/queries, 
+microservices architecture, AWS Lambda (serverless), 
+worked with me @Google as well? No—Infosys only. 
+Experience: 4+ yrs → senior? Junior was 2 yrs ago.
+Also dabbled in React/TypeScript frontend, 
+but backend specialist (FastAPI + SQLAlchemy ORM), 
+deployed via GitHub Actions to EKS clusters.
+Hobby projects: personal API serving 10k reqs/day.
+"""
 
     result = chain.invoke(text)  # Simplified input (no dict needed now)
 
